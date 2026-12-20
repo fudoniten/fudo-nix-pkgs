@@ -2,7 +2,8 @@
 , makeDesktopItem, symlinkJoin, writeShellScript, alsa-lib, at-spi2-atk
 , at-spi2-core, atk, cairo, coreutils, cups, dbus, expat, fontconfig, freetype
 , glib, gnugrep, gtk3, jdk17, jdk21, libGL, libdrm, libgbm, libpulseaudio
-, libxkbcommon, nspr, nss, pango, systemdLibs, wayland, xdg-utils, xorg, zlib
+, libxkbcommon, nspr, nss, pango, systemdLibs, wayland, xdg-utils, zlib
+, libx11, libxcomposite, libxcursor, libxdamage, libxext, libxfixes, libxi, libxinerama, libxrandr, libxrender, libxtst, libxxf86vm, libxcb
 
 # JDKs offered to Gradle as Java toolchains, on top of the JetBrains Runtime 25
 # MCreator bundles. One per Minecraft generation MCreator can target: 17 for
@@ -55,21 +56,20 @@ let
     systemdLibs
     wayland
     zlib
-  ] ++ (with xorg; [
-    libX11
-    libXcomposite
-    libXcursor
-    libXdamage
-    libXext
-    libXfixes
-    libXi
-    libXinerama
-    libXrandr
-    libXrender
-    libXtst
-    libXxf86vm
+    libx11
+    libxcomposite
+    libxcursor
+    libxdamage
+    libxext
+    libxfixes
+    libxi
+    libxinerama
+    libxrandr
+    libxrender
+    libxtst
+    libxxf86vm
     libxcb
-  ]);
+  ];
 
   # Every generator asks Gradle for a specific Java toolchain, and it is never
   # the JDK MCreator itself runs on: NeoForge 1.21.1 wants 21, Forge 1.20.1
