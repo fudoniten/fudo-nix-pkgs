@@ -25,7 +25,6 @@
       let
         pkgs = import nixpkgs {
           inherit system;
-          # permittedInsecurePackages = [ "openssl-1.1.1w" ];
           config.allowUnfree = true;
         };
         unstable = import unstableNixpkgs {
@@ -50,15 +49,9 @@
             in
             {
               inherit (localPackages)
-                letsencrypt-ca
-                papermc-current
                 minecraft-current
-                dovecot
                 heimdal
-                postgresql_11_gssapi
-                postgresql_12_gssapi
                 postgresql_15_gssapi
-                postgresql_17_gssapi
                 hll2380dw-cups
                 hll2380dw-lpr
                 openttd-data
