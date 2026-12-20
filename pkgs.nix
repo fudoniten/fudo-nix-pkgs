@@ -17,15 +17,16 @@ in rec {
     sha256 = "x1wQVRmq4V5XzflF+X1jcQ9cPEwh1sC/9O3WAqutGhI=";
   };
 
-  minecraft-current = minecraft-server_26_2;
+  minecraft-current = minecraft-server_26_4_1;
 
-  minecraft-server_26_2 = let jre = pkgs.jdk25_headless;
+  minecraft-server_26_4_1 = let jre = pkgs.jdk25_headless;
   in pkgs.minecraft-server.overrideAttrs (oldAttrs: {
-    version = "26.2";
+    version = "26.4.1";
     src = fetchurl {
       url =
-        "https://piston-data.mojang.com/v1/objects/823e2250d24b3ddac457a60c92a6a941943fcd6a/server.jar";
-      sha256 = "1i9ynvmh1h46v310jmv08rz0cxrgfb1dqp8f9d5mxplqb2rdzb6d";
+        "https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar";
+      # Mojang names objects by the jar's SHA-1.
+      hash = "sha1-IAeaRy50Il3Bf5JK5p63cQs3L1g=";
     };
     nativeBuildInputs = [ pkgs.makeWrapper ];
     installPhase = ''
