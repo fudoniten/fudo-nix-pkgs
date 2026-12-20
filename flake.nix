@@ -45,7 +45,7 @@
           packages =
             final: prev:
             let
-              localPackages = self.packages."${prev.system}";
+              localPackages = self.packages."${prev.stdenv.hostPlatform.system}";
             in
             {
               inherit (localPackages)

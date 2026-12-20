@@ -171,7 +171,7 @@ in rec {
     text = readFile ./static/nsd-sign-zone.rb;
   };
 
-  inherit (inputs.google-photo-uploader-flake.packages."${pkgs.system}")
+  inherit (inputs.google-photo-uploader-flake.packages."${pkgs.stdenv.hostPlatform.system}")
     google-photo-uploader;
 
   oh-my-pi = callPackage ./pkgs/oh-my-pi.nix { src = inputs.oh-my-pi; };
