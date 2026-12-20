@@ -5,15 +5,16 @@ let
   inherit (builtins) readFile;
 
 in rec {
-  minecraft-current = minecraft-server_26_3;
+  minecraft-current = minecraft-server_26_4_1;
 
-  minecraft-server_26_3 = let jre = pkgs.jdk25_headless;
+  minecraft-server_26_4_1 = let jre = pkgs.jdk25_headless;
   in pkgs.minecraft-server.overrideAttrs (oldAttrs: {
-    version = "26.3";
+    version = "26.4.1";
     src = fetchurl {
       url =
-        "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar";
-      sha256 = "0r5yg6k7bf913bipw9hklgrf4qh1axdiwwaklpxk8dqpg96z2lnh";
+        "https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar";
+      # Mojang names objects by the jar's SHA-1.
+      hash = "sha1-IAeaRy50Il3Bf5JK5p63cQs3L1g=";
     };
     nativeBuildInputs = [ pkgs.makeWrapper ];
     installPhase = ''
